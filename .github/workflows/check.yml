@@ -1,0 +1,58 @@
+# Checks a release without running any tool: every .ps1 file must parse, and every launcher must hold the
+# SHA-256 of the .dat file it opens.
+name: Check release
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # The tools open in Windows PowerShell 5.1, so its own parser reads them here
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Every .ps1 file parses
+        shell: powershell
+        run: |
+          $bad = 0
+          foreach ($file in Get-ChildItem -Path . -Filter *.ps1 -Recurse -File) {
+              $tokens = $null; $errors = $null
+              [void][Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors)
+              foreach ($e in $errors) { Write-Host "::error::$($file.Name) line $($e.Extent.StartLineNumber): $($e.Message)"; $bad++ }
+              if (-not $errors) { Write-Host "OK  $($file.Name)" }
+          }
+          if ($bad) { exit 1 }
+
+      - name: Every launcher matches its .dat file
+        if: ${{ !cancelled() }}
+        shell: powershell
+        run: |
+          $bad = 0
+          $dats = @(Get-ChildItem -Path . -Filter *.dat -File | ForEach-Object { $_.Name })
+          $used = @()
+          foreach ($launcher in 'scan.ps1', 'protect.ps1', 'tweak.ps1') {
+              if (-not (Test-Path -LiteralPath $launcher)) { Write-Host "::error::$launcher is missing"; $bad++; continue }
+              $text = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $launcher).ProviderPath)
+              # The name is written twice (USB stick and link), and both must be the same file
+              $names = @([regex]::Matches($text, '[\w.-]+\.dat\b') | ForEach-Object { $_.Value } | Select-Object -Unique)
+              $hashes = @([regex]::Matches($text, "'([0-9A-Fa-f]{64})'") | ForEach-Object { $_.Groups[1].Value })
+              if ($names.Count -ne 1) { Write-Host "::error::$launcher must name one .dat file, found: $($names -join ', ')"; $bad++; continue }
+              if ($hashes.Count -ne 1) { Write-Host "::error::$launcher must hold one SHA-256, found $($hashes.Count)"; $bad++; continue }
+              # The site is case-sensitive, Windows is not
+              if ($dats -cnotcontains $names[0]) { Write-Host "::error::$launcher opens $($names[0]), which is not in the repository"; $bad++; continue }
+              $used += $names[0]
+              $real = (Get-FileHash -LiteralPath $names[0] -Algorithm SHA256).Hash
+              if ($real -ne $hashes[0]) { Write-Host "::error::$launcher does not match $($names[0]). Launcher: $($hashes[0]) File: $real"; $bad++; continue }
+              Write-Host "OK  $launcher = $($names[0])"
+          }
+          foreach ($dat in $dats) { if ($used -cnotcontains $dat) { Write-Host "::warning::No matching launcher opens $dat" } }
+          if ($bad) { exit 1 }
