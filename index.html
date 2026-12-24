@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أدوات yro7e</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0d;color:#f4f4f7;font:17px/1.7 "Segoe UI",Tahoma,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 48px}
+h1{margin:0;font-size:34px;line-height:1.3;text-wrap:balance}
+h2{margin:0;font-size:22px;line-height:1.4}
+main>p{margin:10px 0 0;color:#c3c4cc;max-width:56ch}
+.tools{list-style:none;margin:40px 0 0;padding:0}
+.tools li{border-top:1px solid #2a2b31;padding:24px 0}
+.tools p{margin:4px 0 14px;color:#c3c4cc}
+.line{display:flex;gap:10px;direction:ltr}
+code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:#141418;border:1px solid #2a2b31;border-radius:4px;padding:11px 14px;font:15px/1.5 Consolas,"Cascadia Mono",monospace;color:#f4f4f7}
+button{flex:none;min-width:92px;border:0;border-radius:4px;background:#f4f4f7;color:#0b0b0d;font:600 16px/1.4 "Segoe UI",Tahoma,sans-serif;padding:0 18px;min-height:46px;cursor:pointer}
+button:hover{background:#d9dae0}
+button:focus-visible,code:focus-visible{outline:2px solid #a9b8d6;outline-offset:2px}
+section{border-top:1px solid #2a2b31;padding:28px 0 0;margin-top:28px}
+section ol,section ul{margin:10px 0 0;padding-inline-start:22px;color:#c3c4cc}
+section li{margin:6px 0;max-width:60ch}
+footer{display:flex;align-items:center;justify-content:flex-end;gap:20px;margin-top:56px;direction:ltr}
+footer span{font:32px "Segoe Script","Segoe UI",cursive}
+footer svg{width:84px;height:84px}
+@media (max-width:520px){.line{flex-direction:column}button{width:100%}main{padding-top:36px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<h1>أدوات الفحص والحماية والتويك</h1>
+<p>ثلاث أدوات لويندوز 10 و 11، استخدمها بهالترتيب. انسخ سطر الأداة والصقه في PowerShell. الأدوات خاصة، وما تفتح إلا بكلمة السر.</p>
+<ol class="tools">
+<li><h2>1. أداة الفحص</h2><p>تفحص الجهاز وتعطيك درجة وتقرير. ما تغيّر شي.</p><div class="line"><code tabindex="0">irm https://yro7e.github.io/ds-tools/scan.ps1 | iex</code><button type="button">انسخ</button></div></li>
+<li><h2>2. أداة الحماية</h2><p>ترجّع الحمايات الطافية وتفحص الفيروسات. تغيّر اللي تحدده بس.</p><div class="line"><code tabindex="0">irm https://yro7e.github.io/ds-tools/protect.ps1 | iex</code><button type="button">انسخ</button></div></li>
+<li><h2>3. أداة التويك</h2><p>تنظف الجهاز وتخففه. تغيّر اللي تحدده بس، والإعدادات ترجع بزر «تراجع».</p><div class="line"><code tabindex="0">irm https://yro7e.github.io/ds-tools/tweak.ps1 | iex</code><button type="button">انسخ</button></div></li>
+</ol>
+<section style="margin-top:0">
+<h2>طريقة التشغيل</h2>
+<ol>
+<li>اضغط على زر ابدأ بيمين الماوس، واختر PowerShell أو Terminal.</li>
+<li>الصق السطر واضغط Enter.</li>
+<li>إذا طلب ويندوز الصلاحية اضغط «نعم»، واكتب كلمة السر.</li>
+</ol>
+</section>
+<section>
+<h2>قبل ما تبدأ</h2>
+<ul>
+<li>استأذن صاحب الجهاز، وخله يحفظ شغله.</li>
+<li>اللي عليه كلمة «نهائي» ما يرجع بعد الحذف.</li>
+<li>الأدوات مشفرة وما عليها شهادة رقمية، فممكن مضاد الفيروسات ينبّه عليها.</li>
+</ul>
+</section>
+<footer><span>yro7e</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="50 0 1236 1215"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#f1f1f4"/><stop offset="1" stop-color="#b9bac3"/></linearGradient><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset=".5" stop-color="#cfd0d7"/><stop offset="1" stop-color="#85868f"/></linearGradient><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1300"><path fill="#fff" d="M0 0H1400V1300H0Z"/><path d="M1216 234L1242 450L1222 452C1190 340 1120 266 1020 266C940 266 895 340 893 420C900 520 970 560 1090 635C1200 705 1268 800 1270 930C1270 1090 1150 1200 965 1200C890 1200 820 1185 768 1165L751 1076L800 1040C850 1110 910 1150 985 1150C1070 1150 1121 1080 1121 970C1118 890 1040 830 935 768C820 700 752 610 750 480C752 330 860 216 1030 216C1100 216 1160 225 1216 234Z" stroke="#000" stroke-width="52" stroke-linejoin="round"/></mask></defs><path fill="#f4f4f7" d="M260 196L236 108C254 128 272 136 290 136C279 100 284 70 303 48C306 75 314 92 326 99C334 92 340 84 343 70C347 86 353 94 362 99C365 75 375 58 388 46C390 26 398 14 410 11C422 14 430 26 432 46C445 58 455 75 458 99C467 94 473 86 477 70C480 84 486 92 494 99C506 92 514 75 517 48C536 70 541 100 530 136C548 136 566 128 584 108L560 196Z"/><path fill="url(#d1)" mask="url(#k1)" fill-rule="evenodd" d="M68 205H400C560 205 720 255 800 330C890 420 925 560 920 740C910 880 860 990 790 1050C700 1125 580 1150 450 1150H68C120 1120 148 1062 148 962V396C148 300 120 238 68 205ZM400 262C366 272 350 300 350 350V1004C350 1060 368 1086 400 1094C600 1090 715 920 715 660C715 420 600 262 400 262Z"/><path fill="url(#s1)" d="M1216 234L1242 450L1222 452C1190 340 1120 266 1020 266C940 266 895 340 893 420C900 520 970 560 1090 635C1200 705 1268 800 1270 930C1270 1090 1150 1200 965 1200C890 1200 820 1185 768 1165L751 1076L800 1040C850 1110 910 1150 985 1150C1070 1150 1121 1080 1121 970C1118 890 1040 830 935 768C820 700 752 610 750 480C752 330 860 216 1030 216C1100 216 1160 225 1216 234Z"/></svg></footer>
+</main>
+<script>
+document.querySelectorAll('.line').forEach(function (line) {
+  var code = line.querySelector('code'), button = line.querySelector('button'), timer;
+  button.addEventListener('click', function () {
+    var done = function (text) { button.textContent = text; clearTimeout(timer); timer = setTimeout(function () { button.textContent = 'انسخ'; }, 2000); };
+    var select = function () {
+      var r = document.createRange(); r.selectNodeContents(code);
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { done(document.execCommand('copy') ? 'انتسخ' : 'اضغط Ctrl+C'); } catch (e) { done('اضغط Ctrl+C'); }
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { done('انتسخ'); }, select); else select();
+  });
+});
+</script>
+</body>
+</html>
