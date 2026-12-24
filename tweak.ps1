@@ -88,10 +88,6 @@ $DSCode = & {
       <TextBlock x:Name="Note" Foreground="#C3C4CC" TextWrapping="Wrap" LineHeight="24" Margin="0,6,0,20"/>
       <TextBlock Text="&#x0643;&#x0644;&#x0645;&#x0629; &#x0627;&#x0644;&#x0633;&#x0631;" Margin="0,0,0,6"/>
       <PasswordBox x:Name="Pass" MaxLength="100" AutomationProperties.Name="&#x0643;&#x0644;&#x0645;&#x0629; &#x0627;&#x0644;&#x0633;&#x0631;"/>
-      <StackPanel x:Name="Again" Visibility="Collapsed" Margin="0,16,0,0">
-        <TextBlock Text="&#x0627;&#x0643;&#x062A;&#x0628;&#x0647;&#x0627; &#x0645;&#x0631;&#x0629; &#x062B;&#x0627;&#x0646;&#x064A;&#x0629;" Margin="0,0,0,6"/>
-        <PasswordBox x:Name="Pass2" MaxLength="100" AutomationProperties.Name="&#x0643;&#x0644;&#x0645;&#x0629; &#x0627;&#x0644;&#x0633;&#x0631; &#x0645;&#x0631;&#x0629; &#x062B;&#x0627;&#x0646;&#x064A;&#x0629;"/>
-      </StackPanel>
       <TextBlock x:Name="Msg" TextWrapping="Wrap" MinHeight="24" LineHeight="24" Margin="0,10,0,14"/>
       <Grid>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
