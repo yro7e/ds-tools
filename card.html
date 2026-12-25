@@ -65,7 +65,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;ma
 </head>
 <body>
 <template id="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="50 0 1236 1215"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#f1f1f4"/><stop offset="1" stop-color="#b9bac3"/></linearGradient><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset=".5" stop-color="#cfd0d7"/><stop offset="1" stop-color="#85868f"/></linearGradient><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1300"><path fill="#fff" d="M0 0H1400V1300H0Z"/><path d="M1216 234L1242 450L1222 452C1190 340 1120 266 1020 266C940 266 895 340 893 420C900 520 970 560 1090 635C1200 705 1268 800 1270 930C1270 1090 1150 1200 965 1200C890 1200 820 1185 768 1165L751 1076L800 1040C850 1110 910 1150 985 1150C1070 1150 1121 1080 1121 970C1118 890 1040 830 935 768C820 700 752 610 750 480C752 330 860 216 1030 216C1100 216 1160 225 1216 234Z" stroke="#000" stroke-width="52" stroke-linejoin="round"/></mask></defs><path fill="#f4f4f7" d="M260 196L236 108C254 128 272 136 290 136C279 100 284 70 303 48C306 75 314 92 326 99C334 92 340 84 343 70C347 86 353 94 362 99C365 75 375 58 388 46C390 26 398 14 410 11C422 14 430 26 432 46C445 58 455 75 458 99C467 94 473 86 477 70C480 84 486 92 494 99C506 92 514 75 517 48C536 70 541 100 530 136C548 136 566 128 584 108L560 196Z"/><path fill="url(#d1)" mask="url(#k1)" fill-rule="evenodd" d="M68 205H400C560 205 720 255 800 330C890 420 925 560 920 740C910 880 860 990 790 1050C700 1125 580 1150 450 1150H68C120 1120 148 1062 148 962V396C148 300 120 238 68 205ZM400 262C366 272 350 300 350 350V1004C350 1060 368 1086 400 1094C600 1090 715 920 715 660C715 420 600 262 400 262Z"/><path fill="url(#s1)" d="M1216 234L1242 450L1222 452C1190 340 1120 266 1020 266C940 266 895 340 893 420C900 520 970 560 1090 635C1200 705 1268 800 1270 930C1270 1090 1150 1200 965 1200C890 1200 820 1185 768 1165L751 1076L800 1040C850 1110 910 1150 985 1150C1070 1150 1121 1080 1121 970C1118 890 1040 830 935 768C820 700 752 610 750 480C752 330 860 216 1030 216C1100 216 1160 225 1216 234Z"/></svg></template>
-<main id="phone"></main>
+<!-- Stays only on a phone whose browser is too old to run the script -->
+<main id="phone"><div class="err"><h1>ما انفتحت البطاقة</h1><p>حدّث متصفح جوالك وامسح الرمز مرة ثانية.</p></div></main>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -203,7 +204,7 @@ const event = c => {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//yro7e//DS//AR', 'BEGIN:VEVENT', `UID:ds-${f(d)}-${Math.random().toString(36).slice(2, 10)}`, `DTSTAMP:${f(c.day)}T000000Z`, `DTSTART;VALUE=DATE:${f(d)}`, `DTEND;VALUE=DATE:${f(d + 1)}`, 'SUMMARY:فحص الكمبيوتر', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:باجر موعد فحص الكمبيوتر', 'TRIGGER:-PT14H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 };
 let calendar = c => {
-  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([event(c)], { type: 'text/calendar' })); a.href = url;
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([event(c)], { type: 'text/calendar;charset=utf-8' })); a.href = url;
   if (!/iP(hone|ad|od)/.test(navigator.userAgent)) a.download = 'pc-check.ics';   /* an iPhone opens the file in its calendar */
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 6e4);
 };
