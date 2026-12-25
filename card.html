@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- This page may not load or send anything. What the customer is told about privacy stands on this line. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>بطاقة صحة الجهاز</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--up:#141418;--ink:#f4f4f7;--dim:#b4b5be;--line:#2e2f36;--ok:#7fd1a0;--info:#a9b8d6;--warn:#e8b85a;--bad:#f0716b;--none:#7c7d87;--silver:linear-gradient(170deg,#fff,#e9eaef 45%,#b3b4be)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}bdi{unicode-bidi:isolate}
+h1{font-size:30px;line-height:1.25;text-wrap:balance}h2{font-size:23px;line-height:1.35}h3{font-size:18px;line-height:1.45}
+.dim{color:var(--dim)}[hidden]{display:none!important}
+button{font:inherit;font-weight:600;line-height:1.3;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+main{max-width:472px;margin:auto;padding:20px 16px 40px}
+/* the card */
+.card{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(155deg,#2a2b32,#17181c 34%,#101013 70%,#1c1d22);box-shadow:inset 0 1px 0 #55565f,inset 0 0 0 1px #2f3038,0 18px 44px #0009}
+.face{padding:20px 20px 24px;text-align:center}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;font-size:14px;line-height:1.5;color:var(--dim)}
+.brand b{display:block;color:var(--ink);font-size:17px}.brand svg{width:50px;height:50px;flex:none}
+.ring{display:block;width:100%;height:auto;margin:10px 0 2px;direction:ltr;overflow:visible}
+.ring text{fill:var(--ink);font-family:inherit}.ring .g{cursor:pointer}.ring .g text{font-size:14.5px;font-weight:600}
+.ring .g:focus{outline:none}.ring .g:focus-visible text{text-decoration:underline}
+.ring path{transition:opacity .3s}
+.old .ring path{opacity:.35}
+.face p{color:var(--dim);margin-top:6px}
+.trend{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:18px;background:#0b0b0d;box-shadow:inset 0 0 0 1px #34353d;font-size:14.5px;font-weight:600}
+.stub{position:relative;border-radius:0 0 26px 26px;background:var(--silver);color:#0b0b0d;padding:22px 20px 20px;border-top:2px dashed #0b0b0d}
+.stub:before,.stub:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.stub:before{right:-12px}.stub:after{left:-12px}
+.stub dl{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 16px}.stub dt{font-size:15px;color:#3b3c44;font-weight:600}
+.stub dd{margin:0;font-size:34px;font-weight:700;line-height:1.2}.stub dl p{font-size:15px;color:#3b3c44}
+.left{text-align:end;flex:none;line-height:1.15;font-weight:600;font-size:15px;color:#3b3c44}.left b{display:block;font-size:34px;color:#0b0b0d;line-height:1.2}
+.main{width:100%;min-height:50px;border-radius:12px;background:#0b0b0d;color:#f4f4f7}.main:active{transform:scale(.985)}
+.stub .main:focus-visible{outline-color:#0b0b0d}
+.stub #copy{display:block;margin:4px auto -10px;font-size:15px;color:#3b3c44;text-decoration:underline;text-underline-offset:3px}
+.save{display:block;width:100%;min-height:50px;margin-top:14px;border-radius:12px;box-shadow:inset 0 0 0 1px #4a4b55}.save:active{transform:scale(.985)}.save+p{margin-top:8px;font-size:14.5px;text-align:center;color:var(--dim)}
+.note{font-size:14.5px;margin-top:10px;color:#3b3c44;text-align:center}
+section{margin-top:40px}
+.todo{margin-top:12px}.todo li{padding:16px 0;border-top:1px solid var(--line)}
+.todo div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.todo b{flex:none;font-size:15px;color:var(--c)}
+.todo p{color:var(--dim)}.todo p+p{color:var(--ink);margin-top:4px}.todo small{display:block;font-size:14px;color:var(--dim);margin-top:4px}
+.fine{margin-top:12px;padding:16px 0;border-top:1px solid var(--line);color:var(--dim)}
+.won{margin-top:12px}.won li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding:14px 0;border-top:1px solid var(--line)}.won svg{width:26px;height:26px;margin-top:1px}.won p{color:var(--dim);grid-column:2}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:12px;min-height:62px;cursor:pointer;list-style:none;font-weight:600;font-size:17px}summary::-webkit-details-marker{display:none}
+summary span:last-child{margin-inline-start:auto;font-weight:400;font-size:14.5px;color:var(--dim)}
+summary:before{content:"";width:9px;height:9px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(135deg);transition:transform .2s;flex:none;margin-inline-start:3px}
+details[open] summary:before{transform:rotate(45deg) translate(-2px,-2px)}
+.mini{display:flex;gap:2px}.mini i{width:5px;height:16px;border-radius:1.5px;background:var(--c)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:10px 0 10px;margin-inline-start:24px;border-top:1px solid #212228}
+.rows b{font-weight:600}.rows span{color:var(--c);font-weight:600;font-size:14.5px}.rows p{color:var(--dim);font-size:15px;grid-column:1/-1}
+.keep li{padding:14px 0;border-top:1px solid var(--line);color:var(--dim)}.keep{margin-top:12px}.keep b{display:block;color:var(--ink)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:36px;direction:ltr}footer span{font:28px "Segoe Script","Snell Roundhand","Segoe UI",cursive}footer svg{width:56px;height:56px}
+#toast{position:fixed;inset:auto 16px calc(20px + env(safe-area-inset-bottom,0px));margin:auto;max-width:400px;background:#f4f4f7;color:#0b0b0d;border-radius:12px;padding:12px 16px;text-align:center;font-weight:600;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}#toast.on{opacity:1;transform:none}
+.err{padding:48px 0;text-align:center}.err p{color:var(--dim);margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.draw .ring path{animation:in .5s both;animation-delay:calc(var(--i)*14ms)}@keyframes in{from{opacity:0}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<template id="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="50 0 1236 1215"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".52" stop-color="#f1f1f4"/><stop offset="1" stop-color="#b9bac3"/></linearGradient><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset=".5" stop-color="#cfd0d7"/><stop offset="1" stop-color="#85868f"/></linearGradient><mask id="k1" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1300"><path fill="#fff" d="M0 0H1400V1300H0Z"/><path d="M1216 234L1242 450L1222 452C1190 340 1120 266 1020 266C940 266 895 340 893 420C900 520 970 560 1090 635C1200 705 1268 800 1270 930C1270 1090 1150 1200 965 1200C890 1200 820 1185 768 1165L751 1076L800 1040C850 1110 910 1150 985 1150C1070 1150 1121 1080 1121 970C1118 890 1040 830 935 768C820 700 752 610 750 480C752 330 860 216 1030 216C1100 216 1160 225 1216 234Z" stroke="#000" stroke-width="52" stroke-linejoin="round"/></mask></defs><path fill="#f4f4f7" d="M260 196L236 108C254 128 272 136 290 136C279 100 284 70 303 48C306 75 314 92 326 99C334 92 340 84 343 70C347 86 353 94 362 99C365 75 375 58 388 46C390 26 398 14 410 11C422 14 430 26 432 46C445 58 455 75 458 99C467 94 473 86 477 70C480 84 486 92 494 99C506 92 514 75 517 48C536 70 541 100 530 136C548 136 566 128 584 108L560 196Z"/><path fill="url(#d1)" mask="url(#k1)" fill-rule="evenodd" d="M68 205H400C560 205 720 255 800 330C890 420 925 560 920 740C910 880 860 990 790 1050C700 1125 580 1150 450 1150H68C120 1120 148 1062 148 962V396C148 300 120 238 68 205ZM400 262C366 272 350 300 350 350V1004C350 1060 368 1086 400 1094C600 1090 715 920 715 660C715 420 600 262 400 262Z"/><path fill="url(#s1)" d="M1216 234L1242 450L1222 452C1190 340 1120 266 1020 266C940 266 895 340 893 420C900 520 970 560 1090 635C1200 705 1268 800 1270 930C1270 1090 1150 1200 965 1200C890 1200 820 1185 768 1165L751 1076L800 1040C850 1110 910 1150 985 1150C1070 1150 1121 1080 1121 970C1118 890 1040 830 935 768C820 700 752 610 750 480C752 330 860 216 1030 216C1100 216 1160 225 1216 234Z"/></svg></template>
+<main id="phone"></main>
+<div id="toast" role="status"></div>
+<script>
+{
+/* Reads the code that DS Scan draws (card.ps1): 4 bits version, the dates, a few numbers, one result for each check, a check sum.
+   Version 1 had no mark for what was fixed. A card that was scanned with it still opens.
+   The code holds numbers only and every word comes from this page, so a changed code cannot show words of its own.
+   It stays behind the # of the link, which a browser never sends, and this page asks nobody for anything. */
+const DAY = 864e5, EPOCH = Date.UTC(2025, 0, 1) / DAY, AB = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const $ = i => document.getElementById(i);
+const ST = [['ما انفحص', 'none'], ['سليم', 'ok'], ['معلومة', 'info'], ['انتبه', 'warn'], ['مشكلة', 'bad']];
+const GROUPS = ['المواصفات', 'الأداء', 'الأعطال', 'الحماية', 'المساحة'];
+
+/* n is 1, 2, 3 to 10, or more */
+const many = (n, one, two, few, lot) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${lot}`;
+const days = n => many(n, 'يوم واحد', 'يومين', 'أيام', 'يوم');
+const things = n => many(n, 'شي واحد', 'شيين', 'أشياء', 'شي');
+const items = n => many(n, 'بند واحد', 'بندين', 'بنود', 'بند');
+const points = n => many(n, 'درجة وحدة', 'درجتين', 'درجات', 'درجة');
+const progs = n => n ? many(n, 'برنامج واحد', 'برنامجين', 'برامج', 'برنامج') : 'ولا برنامج';
+
+/* id, group, title, text by status, what to do. The order is the one in card.ps1. A text can use the numbers of the card. */
+const FULL = 'تفاصيله بالتقرير الكامل اللي داخل جهازك.';
+const CHECKS = [
+['spec.os', 0, 'ويندوز', { 2: c => `ويندوز ${c.win}، ${c.up ? 'شغال من ' + days(c.up) : 'انعاد تشغيله اليوم'}.`, 3: c => `شغال من ${days(c.up)} بدون إعادة تشغيل.` }, 'أعد تشغيل الجهاز. هذا ينظف الذاكرة ويكمّل التحديثات.'],
+['spec.cpu', 0, 'المعالج', { 2: FULL }],
+['spec.gpu', 0, 'تعريف كرت الشاشة', { 2: FULL, 3: 'التعريف قديم أو ناقص.', 4: 'شغال بتعريف ويندوز المؤقت.' }, 'نزّل التعريف الجديد من موقع الشركة المصنّعة.'],
+['spec.board', 0, 'اللوحة الأم', { 2: FULL }],
+['perf.ram', 1, 'حجم الرام', { 1: c => c.ram && `${c.ram} قيقا.`, 3: c => `${c.ram} قيقا، وكانت شبه ممتلية وقت الفحص.`, 4: c => `${c.ram} قيقا، وما تكفي ويندوز مع الألعاب.` }, 'أقفل البرامج الثقيلة، وإذا الحجم قليل فزيادة الرام أول حل.'],
+['perf.ramspeed', 1, 'سرعة الرام', { 1: 'ما عليها ملاحظة.', 3: 'شغالة أبطأ من اللي تقدر عليه.' }, 'تنرفع من إعدادات البايوس. خل الفني يسويها ويفحص الرام بعدها.'],
+['perf.channel', 1, 'عدد قطع الرام', { 1: 'ما عليه ملاحظة.', 3: 'جهازك فيه قطعة وحدة.' }, 'إذا تلعب، قطعتين متشابهتين تفرق معك.'],
+['perf.drive', 1, 'نوع هارد ويندوز', { 1: 'من النوع السريع SSD.', 2: 'ما انعرف نوعه.', 4: 'من النوع القديم البطيء HDD.' }, 'نقل ويندوز على SSD أكبر فرق ممكن تحس فيه.'],
+['perf.screen', 1, 'سلاسة الشاشة', { 1: c => c.hz && `${c.hz} هرتز، وهذا أعلى شي تقدر عليه.`, 3: c => `شغالة على ${c.hz} هرتز وتقدر على ${c.max}.` }, 'ينرفع الهرتز من إعدادات الشاشة، والفرق يبين على طول.'],
+['perf.load', 1, 'ضغط البرامج', { 1: 'ما فيه برنامج ضاغط على المعالج.', 2: 'ويندوز أو الحماية كانوا يشتغلون وقت الفحص.', 3: 'فيه برنامج ياخذ من المعالج.' }, 'سكّره إذا ما تستخدمه. اسمه بالتقرير الكامل.'],
+['perf.startup', 1, 'برامج تفتح مع الجهاز', { 1: c => `${progs(c.start)}.`, 3: c => `${progs(c.start)} تفتح أول ما يشتغل الجهاز.` }, 'وقّف اللي ما تحتاجه. البرنامج نفسه يبقى.'],
+['perf.net', 1, 'سلك النت', { 1: 'ما عليه ملاحظة.', 2: 'ما فيه سلك موصول.', 3: 'بطيء أو يفصل.' }, 'بدّل السلك، أو جرّب منفذ ثاني بالراوتر.'],
+['perf.power', 1, 'خطة الطاقة', { 1: 'ما تقلل الأداء.', 3: 'الجهاز على وضع التوفير.' }, 'حوّلها إلى متوازن.'],
+['perf.tweaks', 1, 'تعديلات قديمة تضر', { 1: 'ما فيه.', 3: 'فيه تعديلات قديمة تضر الجهاز.' }, 'ترجع للطبيعي.'],
+['perf.discord', 1, 'ديسكورد', { 1: 'ما فيه شي يثقّل.', 3: 'ياكل من المعالج أكثر من اللازم.' }, 'شغّل تسريع الهاردوير من إعداداته المتقدمة.'],
+['stab.blue', 2, 'الشاشة الزرقاء', { 1: 'ما طلعت خلال 3 شهور.', 2: 'ما طلعت، بس سجل الجهاز ما يغطي 3 شهور كاملة.', 4: c => `طلعت ${many(c.blue, 'مرة وحدة', 'مرتين', 'مرات', 'مرة')} خلال 3 شهور.` }, 'انسخ ملفاتك المهمة، وخل الفني يفحص الرام.'],
+['stab.off', 2, 'انطفاء مفاجئ', { 1: 'ما صار خلال 3 شهور.', 2: 'ما صار، بس سجل الجهاز ما يغطي 3 شهور كاملة.', 3: 'الجهاز انطفى فجأة خلال آخر 3 شهور.' }, 'ممكن كهرباء أو حرارة. قول للفني شنو كنت تسوي وقتها.'],
+['stab.whea', 2, 'أخطاء من القطع', { 1: 'ما فيه.', 2: 'ما فيه شي كبير. التفاصيل بالتقرير الكامل.', 3: 'فيه أخطاء، والجهاز صلّحها بنفسه.', 4: 'ويندوز سجّل خطأ قوي من القطع نفسها.' }, 'خل الفني يشيك الحرارة وأي كسر سرعة.'],
+['stab.health', 2, 'صحة الهارد', { 1: 'ما عليه علامة عطل.', 2: 'ما انقرت حالته.', 3: 'حار أكثر من اللازم.', 4: 'فيه علامات عطل.' }, { 3: 'حسّن التهوية حوله.', 4: 'انسخ ملفاتك المهمة الحين، قبل أي شي ثاني.' }],
+['stab.diskerr', 2, 'أخطاء القراءة والكتابة', { 1: 'ما فيه خلال شهرين.', 2: 'ما لقينا شي على الهارد الداخلي.', 3: 'فيه أخطاء خلال آخر شهرين.', 4: 'أخطاء كثيرة من هارد داخلي خلال شهرين.' }, 'انسخ المهم. إذا تكررت، الهارد يتبدّل.'],
+['stab.devices', 2, 'قطع بدون تعريف', { 1: 'كل القطع معرّفة.', 3: 'فيه قطعة ما عليها تعريف.' }, 'يتركّب تعريفها من موقع الشركة المصنّعة.'],
+['stab.apps', 2, 'برامج تعلّق', { 1: 'ما فيه برنامج يتكرر عليه العطل.', 3: 'فيه برنامج يعلّق أو يقفل بروحه.' }, 'حدّثه أو أعد تركيبه. اسمه بالتقرير الكامل.'],
+['sec.av', 3, 'الحماية من الفيروسات', { 1: 'شغالة ومحدّثة.', 3: 'شغالة بس مو محدّثة.', 4: 'ما فيه حماية شغالة.' }, 'شغّل حماية ويندوز، أو جدّد برنامجك إذا اشتراكه منتهي.'],
+['sec.wall', 3, 'الجدار الناري', { 1: 'شغال.', 4: 'طافي.' }, 'لازم يشتغل.'],
+['sec.off', 3, 'باقي الحمايات', { 1: 'كلها شغالة.', 3: 'بعضها طافي.' }, 'ترجع للطبيعي.'],
+['sec.update', 3, 'تحديثات ويندوز', { 1: 'آخر تحديث قريب.', 2: 'ويندوز 10 خلص دعمه العادي، والتحديثات توصل بس مع الدعم الممدد.', 3: 'قديمة، أو نسخة ويندوز خلص دعمها.', 4: 'التحديثات موقفة.' }, 'افتح Windows Update وحدّث.'],
+['sec.start', 3, 'تشغيل تلقائي مشبوه', { 1: 'ما فيه.', 3: 'فيه شي يفتح بروحه ويبيله مراجعة. مو شرط فيروس.' }, 'راجعه مع الفني. إذا ما تعرفه يتوقف وينفحص الجهاز.'],
+['sec.hijack', 3, 'أماكن يستخدمها الفيروس', { 1: 'نظيفة.', 3: 'فيه تغيير يبيله سؤال.', 4: 'فيه تغيير ما يصير بالعادة.' }, 'يبيله فحص كامل من الفيروسات.'],
+['sec.hosts', 3, 'تحويل المواقع', { 1: 'نظيف.', 2: 'فيه تحويل، وممكن يكون لشغل أو لعبة.', 3: 'فيه بروكسي أو منع لمواقع حماية.' }, 'إذا مو من شغلك، يرجع للطبيعي.'],
+['sec.skip', 3, 'استثناءات من فحص الفيروسات', { 1: 'ما فيه.', 2: 'فيه استثناءات محددة.', 4: 'فيه مكان واسع ما ينفحص أبد.' }, 'ينحذف الاستثناء.'],
+['sec.remote', 3, 'التحكم عن بعد', { 1: 'ما فيه شي مفتوح.', 3: 'فيه برنامج أو إعداد يخلي أحد يتحكم بجهازك من بعيد.' }, 'إذا ما تعرفه، يتشال على طول وتغيّر كلمات السر.'],
+['sec.junkapps', 3, 'برامج مزعجة', { 1: 'ما فيه شي من المعروف.', 3: 'فيه برامج غالباً نزلت مع غيرها.' }, 'احذفها من إعدادات التطبيقات.'],
+['sec.bitlocker', 3, 'تشفير الهارد', { 2: 'حالته بالتقرير الكامل.' }, 'تأكد إن مفتاح الاسترداد عندك.'],
+['sec.boot', 3, 'حماية الإقلاع', { 2: 'بعض الألعاب تطلبها. حالتها بالتقرير الكامل.' }],
+['space.c', 4, 'مساحة الهارد', { 1: c => c.size && `فاضي ${c.free} قيقا من ${c.size}.`, 3: c => `فاضي ${c.free} قيقا بس من ${c.size}.`, 4: c => `شبه ممتلي، فاضي ${c.free} قيقا من ${c.size}.` }, 'فضّي مساحة قبل لا يمتلي.'],
+['space.junk', 4, 'ملفات مؤقتة', { 1: 'قليلة، وما تأثر.', 3: c => `${c.junk} قيقا تنحذف بأمان.` }, 'تنظيفها يفضي مساحة. صورك وملفاتك ما تنلمس.'],
+['space.down', 4, 'مجلد التنزيلات', { 2: 'ملفاتك أنت، والأدوات ما تلمسها.' }],
+];
+
+const HEAD = [['ver', 4], ['day', 14], ['next', 9], ['was', 2], ['prev', 7], ['now', 7], ['ago', 11], ['w11', 1], ['ram', 9], ['hz', 9], ['max', 9], ['up', 9], ['start', 7], ['free', 14], ['size', 15], ['junk', 10], ['blue', 7]];
+const size = ver => HEAD.reduce((s, f) => s + f[1], 0) + CHECKS.length * (ver === 1 ? 9 : 10) + 16;
+
+const crc = bits => { let c = 0xffff; for (const b of bits) { const x = (c >> 15) ^ +b; c = (c << 1) & 0xffff; if (x) c ^= 0x1021; } return c; };
+const decode = t => {
+  if (!/^[0-9A-Za-z]{40,120}$/.test(t)) return null;
+  let n = 0n; for (const x of t) n = n * 62n + BigInt(AB.indexOf(x));
+  const b = n.toString(2).slice(1), ver = parseInt(b.slice(0, 4), 2); if (ver < 1 || ver > 2 || b.length !== size(ver) || crc(b.slice(0, -16)) !== parseInt(b.slice(-16), 2)) return null;
+  let at = 0; const take = k => parseInt(b.slice(at, at += k), 2), c = {};
+  for (const [k, w] of HEAD) c[k] = take(w);
+  c.rows = CHECKS.map((d, i) => ({ i, g: d[1], s: take(3), p: take(5), f: take(1), d: ver === 1 ? 0 : take(1) }));
+  if (!c.next || c.was > 2 || c.rows.some(r => r.s > 4 || r.d && (!c.was || r.s < 1 || r.s > 2))) return null;
+  c.win = c.w11 ? 11 : 10; c.score = Math.max(0, 100 - c.rows.reduce((s, r) => s + r.p, 0));
+  return c;
+};
+
+let skip = 0, opened = -1;
+const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY - EPOCH + skip; };
+const date = (n, o) => new Intl.DateTimeFormat('ar-KW-u-nu-latn', { timeZone: 'UTC', ...o }).format(new Date((n + EPOCH) * DAY));
+const mark = s => score => score >= 90 ? s[0] : score >= 75 ? s[1] : score >= 50 ? s[2] : s[3];
+const label = mark(['ممتاز', 'جيد', 'يحتاج شغل', 'حالته صعبة']);
+const say = (r, c) => { const t = CHECKS[r.i][3][r.s]; return !r.s ? 'ما انفحص على هالجهاز، أو ما انفحص كله.' : (typeof t === 'function' ? t(c) : t) || FULL; };
+const todo = r => { const a = CHECKS[r.i][4]; return !a ? '' : typeof a === 'string' ? a : a[r.s] || ''; };
+const dot = r => `--c:var(--${ST[r.s][1]})`;
+
+/* One line for each check. A line grows with the points it costs. */
+const ring = c => {
+  const X = 180, Y = 160, IN = 91, gap = 9, step = (360 - gap * 5) / CHECKS.length;
+  const at = (r, a) => `${(X + r * Math.sin(a * Math.PI / 180)).toFixed(1)} ${(Y - r * Math.cos(a * Math.PI / 180)).toFixed(1)}`;
+  let a = gap / 2, i = 0, h = '';
+  GROUPS.forEach((name, g) => {
+    const l = c.rows.filter(r => r.g === g), from = a; let p = '';
+    for (const r of l) {
+      const out = 113 + (r.p ? 3 + r.p * .55 : 0), e = a + step - 2.2;
+      p += `<path style="--i:${i++};fill:${r.s ? `var(--${ST[r.s][1]})` : 'none'};${r.s ? '' : 'stroke:var(--none);stroke-width:1.5'}" d="M${at(IN, a)}L${at(out, a)}A${out} ${out} 0 0 1 ${at(out, e)}L${at(IN, e)}A${IN} ${IN} 0 0 0 ${at(IN, a)}Z"/>`; if (r.d) { const [x, y] = at(121, (a + e) / 2).split(' '); p += `<circle cx="${x}" cy="${y}" r="2.6" fill="var(--ok)"/>`; } a += step;
+    }
+    const m = (from + a) / 2, [x, y] = at(m > 150 && m < 210 ? 141 : 134, m).split(' ').map(Number), s = Math.sin(m * Math.PI / 180);
+    h += `<g class="g" data-g="${g}" tabindex="0" role="button" aria-label="${name}">${p}<text x="${x}" y="${y + 4}" text-anchor="${Math.abs(s) < .2 ? 'middle' : s > 0 ? 'start' : 'end'}">${name}</text></g>`;
+    a += gap;
+  });
+  return `<svg class="ring" viewBox="0 0 360 316"><defs><linearGradient id="num" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f1f1f4"/><stop offset="1" stop-color="#a4a5b0"/></linearGradient></defs>${h}<text x="180" y="181" text-anchor="middle" style="font-size:78px;font-weight:700;letter-spacing:-.03em;fill:url(#num)">${c.score}</text><text x="180" y="208" text-anchor="middle" style="font-size:14px;fill:var(--dim)">من 100</text></svg>`;
+};
+
+/* was: 1 the scan before this repair, 2 an older visit. now can differ from the score, because it counts only what both scans could check. */
+const trend = c => { const d = c.now - c.prev; return `${d > 0 ? `زادت ${points(d)}` : d < 0 ? `نزلت ${points(-d)}` : 'نفس الدرجة'}${c.now === c.score ? '' : ' باللي انفحص بالمرتين'}، كانت ${c.prev} ${c.was === 1 ? 'قبل التصليح' : `بفحص ${date(c.day - c.ago, { day: 'numeric', month: 'long' })}`}`; };
+const TICK = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--ok)"/><path d="M7.5 13.5l3.8 3.8 7.2-8" fill="none" stroke="#0b0b0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const card = c => {
+  const fix = c.rows.filter(r => r.s > 2).sort((a, b) => b.p - a.p), miss = c.rows.filter(r => !r.s).length, won = c.rows.filter(r => r.d);
+  const due = c.day + c.next, left = due - today(), old = left < 0;
+  const sum = [fix.length ? `${things(fix.length)} ${fix.length === 1 ? 'يبيله' : 'يبيلها'} انتباه` : 'ما لقينا مشاكل باللي انفحص', miss ? `${items(miss)} ما ${miss === 1 ? 'انفحص' : 'انفحصت'}` : ''].filter(Boolean).join('، و');
+  return `<div class="card${old ? ' old' : ''}"><div class="face"><div class="brand"><span><b>بطاقة صحة الجهاز</b>انفحص ${date(c.day, { day: 'numeric', month: 'long', year: 'numeric' })}</span>${MARK}</div>
+${ring(c)}<h1>${old ? 'هالنتيجة صارت قديمة' : 'جهازك ' + label(c.score)}</h1><p>${old ? `هذا وضع جهازك قبل ${days(today() - c.day)}، وممكن تغيّر.` : sum + '.'}</p>
+${c.was && !old ? `<span class="trend">${trend(c)}</span>` : ''}</div>
+<div class="stub"><dl><div><dt>${old ? 'كان موعد الفحص' : 'الفحص الجاي'}</dt><dd>${date(due, { day: 'numeric', month: 'long' })}</dd><p>${date(due, { weekday: 'long' })}، ${date(due, { year: 'numeric' })}</p></div>
+<div class="left">${old ? `فات من<b>${-left}</b>يوم` : left ? `باقي<b>${left}</b>${left > 2 && left < 11 ? 'أيام' : 'يوم'}` : '<b>اليوم</b>'}</div></dl>
+${old ? '<p class="note" style="margin:0;font-weight:600">كلّم الفني وخذ موعد جديد.</p>' : '<button type="button" class="main" id="cal">ضيفه بتقويم جوالك</button><button type="button" id="copy">انسخ الموعد</button>'}</div></div>
+<button type="button" class="save" id="save">احفظ البطاقة بجوالك</button><p>ارسلها لنفسك، وتفتحها متى ما تبي بدون الرمز.</p>
+${won.length && !old ? `<section><h2>${c.was === 1 ? 'اللي تصلّح بجهازك' : 'اللي تحسّن من آخر فحص'}</h2><p class="dim" style="margin-top:4px">${won.length === 1 ? 'عليه نقطة خضرا بالدائرة فوق.' : 'عليها نقط خضرا بالدائرة فوق.'}</p><ul class="won">${won.map(r => `<li>${TICK}<h3>${CHECKS[r.i][2]}</h3><p>${say(r, c)}</p></li>`).join('')}</ul></section>` : ''}
+<section><h2>${fix.length ? won.length && !old ? 'اللي باقي' : 'الأهم أول' : 'ما عليك شي'}</h2>${fix.length ? `<ul class="todo">${fix.slice(0, 5).map(r => `<li style="${dot(r)}"><div><h3>${CHECKS[r.i][2]}</h3><b>${r.p ? points(r.p) : ST[r.s][0]}</b></div><p>${say(r, c)}</p><p>${todo(r)}</p><small>${r.f ? 'الفني يصلّحها بأدواته.' : 'ما تصلّحها الأدوات، تبيلها شغل باليد.'}</small></li>`).join('')}</ul>${fix.length > 5 ? `<p class="dim">وباقي ${things(fix.length - 5)}، تلقاها تحت.</p>` : ''}` : '<p class="fine">بس خلك على موعد الفحص الجاي.</p>'}</section>
+<section><h2 style="margin-bottom:12px">كل اللي انفحص</h2>${GROUPS.map((n, g) => {
+    const l = c.rows.filter(r => r.g === g), w = l.filter(r => r.s > 2).length, u = l.filter(r => !r.s).length;
+    return `<details id="g${g}"${opened === g ? ' open' : ''}><summary><span>${n}</span><span class="mini" aria-hidden="true">${l.map(r => `<i style="${dot(r)}"></i>`).join('')}</span><span>${w ? `${things(w)} ${w === 1 ? 'يبيله' : 'يبيلها'} انتباه` : u ? `${items(u)} ما انفحص` : 'ما عليها شي'}</span></summary><ul class="rows">${l.map(r => `<li style="${dot(r)}"><b>${CHECKS[r.i][2]}</b><span>${ST[r.s][0]}</span><p>${say(r, c)}</p></li>`).join('')}</ul></details>`; }).join('')}
+<p class="dim" style="margin-top:14px;font-size:15px">الدرجة تقيس الحماية والأعطال والإعدادات والمساحة. مو قياس لسرعة الألعاب.</p></section>
+<section><h2>خصوصيتك</h2><ul class="keep"><li><b>ما انحفظ شي على النت</b>النتايج داخل الرمز اللي مسحته، وجوالك يعرضها بنفسه.</li><li><b>ما فيها اسمك ولا ملفاتك</b>ولا اسم جهازك ولا أسماء برامجك. التقرير الكامل باقي داخل جهازك بس.</li><li><b>لا تنشر الرابط</b>أي شخص عنده الرابط أو صورة الرمز يشوف نفس البطاقة.</li></ul></section>
+<footer><span>yro7e</span>${MARK}</footer>`;
+};
+
+let now = null, shown = '', timer;
+const MARK = $('mark').innerHTML;
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(timer); timer = setTimeout(() => $('toast').classList.remove('on'), 3200); };
+const event = c => {
+  const d = c.day + c.next, f = n => new Date((n + EPOCH) * DAY).toISOString().slice(0, 10).replace(/-/g, '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//yro7e//DS//AR', 'BEGIN:VEVENT', `UID:ds-${f(d)}-${Math.random().toString(36).slice(2, 10)}`, `DTSTAMP:${f(c.day)}T000000Z`, `DTSTART;VALUE=DATE:${f(d)}`, `DTEND;VALUE=DATE:${f(d + 1)}`, 'SUMMARY:فحص الكمبيوتر', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:باجر موعد فحص الكمبيوتر', 'TRIGGER:-PT14H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+};
+let calendar = c => {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([event(c)], { type: 'text/calendar' })); a.href = url;
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent)) a.download = 'pc-check.ics';   /* an iPhone opens the file in its calendar */
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 6e4);
+};
+const copy = async c => { try { await navigator.clipboard.writeText(`موعد فحص الكمبيوتر: ${date(c.day + c.next, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`); toast('انتسخ الموعد'); } catch { toast('ما انتسخ. خذ صورة للشاشة.'); } };
+
+/* The link is the card itself: what is behind the # holds the results. Nothing leaves the phone unless the customer sends it. */
+let link = () => `${location.href.split('#')[0]}#${shown}`;
+const save = async () => {
+  if (navigator.share) { try { await navigator.share({ title: 'بطاقة صحة الجهاز', url: link() }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(link()); toast('انتسخ الرابط. ارسله لنفسك واحفظه.'); } catch { toast('ما انتسخ. امسح الرمز مرة ثانية وقت ما تحتاجه.'); }
+};
+const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reveal = () => { const p = $('phone'); p.classList.remove('draw'); void p.offsetWidth; p.classList.add('draw'); setTimeout(() => p.classList.remove('draw'), 1400); };
+const show = (text, foot = '') => {
+  now = decode(text); shown = text; const p = $('phone');
+  p.innerHTML = now ? card(now) + foot : `<div class="err"><h1>${text ? 'الرمز ناقص' : 'وين الرمز؟'}</h1><p>${text ? 'ارجع امسحه من شاشة الكمبيوتر مرة ثانية.' : 'هالصفحة تفتح لما تمسح الرمز من شاشة الفحص.'}</p></div>`;
+  if (!now) return;
+  if ($('cal')) { $('cal').onclick = () => calendar(now); $('copy').onclick = () => copy(now); }
+  $('save').onclick = save;
+  p.querySelectorAll('.ring .g').forEach(g => { const go = () => { const d = $('g' + g.dataset.g); d.open = true; d.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' }); }; g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  p.querySelectorAll('details').forEach((d, i) => d.ontoggle = () => { if (d.open) opened = i; else if (opened === i) opened = -1; });
+};
+
+/* start */
+const start = () => show(location.hash.slice(1));
+addEventListener('hashchange', start);
+start(); reveal();
+}
+</script>
+</body>
+</html>
