@@ -4,7 +4,7 @@
 # build.ps1 turns the Arabic text into \uXXXX, because this file must stay ASCII for irm | iex.
 $DSCode = & {
     $ErrorActionPreference = 'Stop'
-    $name = 'DS-Tweak-1.1.0.dat'
+    $name = 'DS-Tweak-1.1.1.dat'
     $ar = { param([string]$x) [regex]::Unescape($x) }
     $say = { param([string]$x) Add-Type -AssemblyName System.Windows.Forms; [void][Windows.Forms.MessageBox]::Show($x, 'yro7e | DS', 'OK', 'Information', 'Button1', 'RtlReading, RightAlign') }
     # A PC that restricts PowerShell cannot run the tool, and only a plain console can still say so there
@@ -32,18 +32,18 @@ $DSCode = & {
     try {
         [byte[]]$data = if ($here) { [IO.File]::ReadAllBytes((Join-Path (Split-Path $here) $name)) } else {
             # Short limits, because nothing is on the screen yet
-            $q = [Net.WebRequest]::Create('https://yro7e.github.io/ds-tools/DS-Tweak-1.1.0.dat'); $q.Timeout = 20000; $q.ReadWriteTimeout = 20000; $m = New-Object IO.MemoryStream
+            $q = [Net.WebRequest]::Create('https://yro7e.github.io/ds-tools/DS-Tweak-1.1.1.dat'); $q.Timeout = 20000; $q.ReadWriteTimeout = 20000; $m = New-Object IO.MemoryStream
             $answer = $q.GetResponse(); try { $answer.GetResponseStream().CopyTo($m) } finally { $answer.Close() }
             $m.ToArray()
         }
     }
     catch { & $say ((& $ar '\u0645\u0627 \u0642\u062F\u0631\u062A \u0623\u062C\u064A\u0628 \u0645\u0644\u0641 \u0627\u0644\u0623\u062F\u0627\u0629. \u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0646\u062A \u0648\u062C\u0631\u0628 \u0645\u0631\u0629 \u062B\u0627\u0646\u064A\u0629.') + "`n`n" + $_.Exception.Message); return }
-    if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($data)).Replace('-', '') -ne 'CE9DCB2BD69E542ED55C38734C2306DAE0E9F3F3E96A5B6DD068368C7BFE9A83') { & $say (& $ar '\u0645\u0644\u0641 \u0627\u0644\u0623\u062F\u0627\u0629 \u0645\u0648 \u0627\u0644\u0623\u0635\u0644\u064A\u060C \u0641\u0645\u0627 \u0634\u063A\u0644\u062A\u0647. \u0625\u0630\u0627 \u062A\u0648\u0643 \u0631\u0627\u0641\u0639 \u0646\u0633\u062E\u0629 \u062C\u062F\u064A\u062F\u0629\u060C \u062C\u0631\u0628 \u0628\u0639\u062F \u0639\u0634\u0631 \u062F\u0642\u0627\u064A\u0642.'); return }
+    if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($data)).Replace('-', '') -ne '2DAEE5CDC428C16C6E18F1DEB686B1911588D32A3B5D1F57F9A1AB8774267DC0') { & $say (& $ar '\u0645\u0644\u0641 \u0627\u0644\u0623\u062F\u0627\u0629 \u0645\u0648 \u0627\u0644\u0623\u0635\u0644\u064A\u060C \u0641\u0645\u0627 \u0634\u063A\u0644\u062A\u0647. \u0625\u0630\u0627 \u062A\u0648\u0643 \u0631\u0627\u0641\u0639 \u0646\u0633\u062E\u0629 \u062C\u062F\u064A\u062F\u0629\u060C \u062C\u0631\u0628 \u0628\u0639\u062F \u0639\u0634\u0631 \u062F\u0642\u0627\u064A\u0642.'); return }
 
     # Gives the opened tool, or nothing when the password is wrong. crypt.ps1 is the other side of this.
     $open = {
         param([string]$Pass, [byte[]]$Data, [string]$Name)
-        $key = [Security.Cryptography.Rfc2898DeriveBytes]::new([Text.Encoding]::UTF8.GetBytes($Pass), [Convert]::FromBase64String('2u1idjaLDy4dzwi6C0sNbQ=='), 300000, [Security.Cryptography.HashAlgorithmName]::SHA256).GetBytes(32)
+        $key = [Security.Cryptography.Rfc2898DeriveBytes]::new([Text.Encoding]::UTF8.GetBytes($Pass), [Convert]::FromBase64String('ygppj/xpELFiVR4chWMytA=='), 600000, [Security.Cryptography.HashAlgorithmName]::SHA256).GetBytes(32)
         $part = { param([string]$x) [Security.Cryptography.HMACSHA256]::new([byte[]]$key).ComputeHash([Text.Encoding]::ASCII.GetBytes($x)) }
         $n = $Data.Length - 32; if ($n -lt 32) { return }
         # The name is part of the check, so one tool cannot be put in the place of another
